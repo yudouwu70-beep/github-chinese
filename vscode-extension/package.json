@@ -1,7 +1,7 @@
 {
   "name": "github-chinese",
   "displayName": "GitHub 中文化",
-  "description": "通过 VS Code browser API 向集成浏览器注入 GitHub 中文化脚本",
+  "description": "通过 VS Code 浏览器 API 向集成浏览器注入 GitHub 中文化脚本",
   "version": "2.1.0",
   "author": "maboloshi",
   "publisher": "maboloshi",

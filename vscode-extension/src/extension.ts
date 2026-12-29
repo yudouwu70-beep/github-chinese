@@ -269,7 +269,7 @@ function updateStatusBar(): void {
     if (!_statusBar) { return; }
     const ok = isBrowserApiAvailable();
     _statusBar.text = ok ? `$(check) GitHub 中文化 (${_tabs.size})` : '$(circle-slash) GitHub 中文化';
-    _statusBar.tooltip = ok ? `已注入 ${_tabs.size} 个集成浏览器标签` : 'browser API 不可用，请以 --enable-proposed-api 启动';
+    _statusBar.tooltip = ok ? `已注入 ${_tabs.size} 个集成浏览器标签` : '浏览器 API 不可用，请以 --enable-proposed-api 启动';
     _statusBar.show();
 }
 
@@ -286,7 +286,7 @@ export async function activate(context: vscode.ExtensionContext) {
         vscode.commands.registerCommand('github-chinese.status', () => {
             void vscode.window.showInformationMessage(
                 [
-                    `browser API：${isBrowserApiAvailable() ? '✅ 可用' : '❌ 不可用'}`,
+                    `浏览器 API：${isBrowserApiAvailable() ? '✅ 可用' : '❌ 不可用'}`,
                     `注入标签数：${_tabs.size}`,
                     `词库：${_source ? `✅ 已加载（${_sourceUrls?.locals ?? '未知来源'}）` : '❌ 加载失败'}`,
                 ].join('\n')
@@ -306,7 +306,7 @@ export async function activate(context: vscode.ExtensionContext) {
     );
 
     if (!isBrowserApiAvailable()) {
-        void vscode.window.showWarningMessage('GitHub 中文化：当前 VS Code 未启用 browser API，请以 --enable-proposed-api 启动。');
+        void vscode.window.showWarningMessage('GitHub 中文化：当前 VS Code 未启用浏览器 API，请以 --enable-proposed-api 启动。');
         updateStatusBar();
         return;
     }
