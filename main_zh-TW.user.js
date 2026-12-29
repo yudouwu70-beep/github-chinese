@@ -1,7 +1,7 @@
 // ==UserScript==
-// @name         GitHub 中文化插件（繁體版）
+// @name         GitHub 中文化插件（繁体译文版）
 // @namespace    https://github.com/maboloshi/github-chinese
-// @description  中文化 GitHub 界面的部分菜單及內容。原作者為樓教主(http://www.52cik.com/)。
+// @description  中文化 GitHub 界面的部分菜单及内容。原作者为楼教主(http://www.52cik.com/)。
 // @copyright    2021, 沙漠之子 (https://maboloshi.github.io/Blog)
 // @icon         https://github.githubassets.com/pinned-octocat.svg
 // @version      1.9.4.6-2026-12-17
@@ -151,8 +151,8 @@
      */
     function checkI18NLoaded() {
         if (typeof I18N === 'undefined') {
-            alert('GitHub 漢化插件：詞庫文件 locals.js 未加載，腳本無法運行！');
-            throw new Error('[GitHub 中文化插件] 詞庫文件 locals.js 未加載');
+            alert('GitHub 汉化插件：词库文件 locals.js 未加载，脚本无法运行！');
+            throw new Error('[GitHub 中文化插件] 词库文件 locals.js 未加载');
         }
     }
 
@@ -167,7 +167,7 @@
             try {
                 return fn.apply(this, args);
             } catch (e) {
-                console.error(`[GitHub 中文化插件] ${label} 出錯:`, e);
+                console.error(`[GitHub 中文化插件] ${label} 出错:`, e);
             }
         };
     }
@@ -221,8 +221,8 @@
             State.currentURL = window.location.href;
             updatePageConfig('首次載入');
             if (State.pageConfig) {
-                safe(traverseNode, '首次遍歷')(document.body);
-                safe(mountDescButton, '描述按鈕')(true);
+                safe(traverseNode, '首次遍历')(document.body);
+                safe(mountDescButton, '描述按钮')(true);
             }
             setupMutationObserver(); // 設置DOM變化觀察器
         }
@@ -262,14 +262,14 @@
 
             // 創建URL變化處理函數
             State.urlChangeHandler = function (event) {
-                console.log("URL變化檢測 (Tampermonkey onurlchange)", event);
+                console.log("URL变化检测 (Tampermonkey onurlchange)", event);
                 handleUrlChange();
             };
 
             window.addEventListener('urlchange', State.urlChangeHandler);
-            console.log("🛠️ 開發者模式：已啟用 onurlchange 事件監聽");
+            console.log("🛠️ 开发者模式：已启用 onurlchange 事件监听");
         } else {
-            console.log("當前環境不支持 onurlchange 事件，使用傳統URL檢測方式");
+            console.log("当前环境不支持 onurlchange 事件，使用传统URL检测方式");
         }
     }
 
@@ -327,7 +327,7 @@
             State.idleSweep = null;
             // 等空閒期間又換頁了：新導航已經負責過，別再掃一遍
             if (State.observedBody !== document.body) return;
-            safe(traverseNode, '恢復補掃')(document.body);
+            safe(traverseNode, '恢复补扫')(document.body);
         };
         if (typeof window.requestIdleCallback === 'function') {
             State.idleSweep = window.requestIdleCallback(run, { timeout: 1500 });
@@ -379,15 +379,15 @@
             if (restoring && preAttached) {
                 scheduleIdleTraversal();
             } else {
-                safe(traverseNode, '導航遍歷')(document.body);
+                safe(traverseNode, '导航遍历')(document.body);
             }
         }
 
         if (!State.pageConfig) return;
 
-        safe(transTitle, '標題翻譯')(); // 翻譯頁面標題
-        safe(transBySelector, '選擇器翻譯')(); // 通過選擇器翻譯特定元素
-        safe(mountDescButton, '描述翻譯')(true); // 翻譯頁面描述（載入/導航時強制核對一次）
+        safe(transTitle, '标题翻译')(); // 翻譯頁面標題
+        safe(transBySelector, '选择器翻译')(); // 通過選擇器翻譯特定元素
+        safe(mountDescButton, '描述翻译')(true); // 翻譯頁面描述（載入/導航時強制核對一次）
     }
 
     /* =========================== 頁面配置管理 =========================== */
@@ -407,7 +407,7 @@
         } else {
             State.pageConfig.currentPath = window.location.pathname;
         }
-        console.log(`【Debug】${trigger}觸發, 頁面類型為 ${State.pageConfig?.currentPageType}`);
+        console.log(`【Debug】${trigger}触发, 页面类型为 ${State.pageConfig?.currentPageType}`);
     }
 
     /**
@@ -556,8 +556,8 @@
         // 驗證頁面類型是否有效
         if (pageType === false || !I18N[CONFIG.LANG]?.[pageType]) {
             const reason = pageType === false
-                ? '路徑未匹配任何頁面規則'
-                : `詞庫中缺少 "${pageType}" 的翻譯`;
+                ? '路径未匹配任何页面规则'
+                : `词库中缺少 "${pageType}" 的翻译`;
             console.warn('[i18n] %s', reason, {
                 url: window.location.href,
                 hostname,
@@ -724,7 +724,7 @@
             }
         });
 
-        if (CONFIG.DEV) console.log("DOM變化(已過濾)", topNodes);
+        if (CONFIG.DEV) console.log("DOM变化(已过滤)", topNodes);
 
         // 僅遍歷頂層節點
         topNodes.forEach(node => {
@@ -810,7 +810,7 @@
         // 性能監控
         const duration = performance.now() - start;
         if (duration > 10) {
-            console.log(`節點遍歷耗時: ${duration.toFixed(2)}ms`);
+            console.log(`节点遍历耗时: ${duration.toFixed(2)}ms`);
         }
     }
 
@@ -1137,7 +1137,7 @@
         // 創建翻譯按鈕
         const button = document.createElement('div');
         button.classList.add('translate-button');
-        button.textContent = '翻譯';
+        button.textContent = '翻译';
         element.after(button);
 
         // 綁定點擊事件
@@ -1166,7 +1166,7 @@
                 showTransResult(element, button, result);
             })
             .catch(error => {
-                console.error('翻譯失敗:', error);
+                console.error('翻译失败:', error);
                 button.disabled = false; // 啟用按鈕以允許重試
             });
     }
@@ -1185,7 +1185,7 @@
         resultContainer.className = 'translation-result';
         resultContainer.innerHTML = `
             <span class="translation-credit">
-                由 <a target='_blank' href='${url}'>${name}</a> 翻譯👇
+                由 <a target='_blank' href='${url}'>${name}</a> 翻译👇
             </span>
             <br/>
             <div class="translation-content"></div>
@@ -1416,7 +1416,7 @@
         if (!CONFIG.DEV) return;
 
         // 切換菜單
-        const toggleLabel = `${State.featureSet.enable_missedTerms ? "禁用" : "啟用"} 未命中詞條記錄`;
+        const toggleLabel = `${State.featureSet.enable_missedTerms ? "禁用" : "启用"} 未命中词条记录`;
         State.dynamicMenus.toggle = GM_registerMenuCommand(toggleLabel, () => {
             const newState = !State.featureSet.enable_missedTerms;
             State.featureSet.enable_missedTerms = newState;
@@ -1424,9 +1424,9 @@
 
             if (!newState) {
                 MissedTermsManager.clearAll();
-                GM_notification("未命中詞條記錄已禁用，所有記錄已清空");
+                GM_notification("未命中词条记录已禁用，所有记录已清空");
             } else {
-                GM_notification("未命中詞條記錄已啟用");
+                GM_notification("未命中词条记录已启用");
             }
 
             refreshMenuStates();
@@ -1440,7 +1440,7 @@
             if (hasData) {
                 // 導出菜單
                 State.dynamicMenus.export = GM_registerMenuCommand(
-                    `📥 導出未命中詞條 (${stats.totalTerms}條)`,
+                    `📥 导出未命中词条 (${stats.totalTerms}条)`,
                     () => {
                         const exportData = MissedTermsManager.exportData();
                         const blob = new Blob([JSON.stringify(exportData, null, 2)], {
@@ -1449,7 +1449,7 @@
                         const url = URL.createObjectURL(blob);
                         const a = document.createElement("a");
                         a.href = url;
-                        a.download = `GitHub_未命中詞條_${new Date().toISOString().split('T')[0]}.json`;
+                        a.download = `GitHub_未命中词条_${new Date().toISOString().split('T')[0]}.json`;
                         a.click();
                         URL.revokeObjectURL(url);
                     }
@@ -1457,11 +1457,11 @@
 
                 // 清空菜單
                 State.dynamicMenus.clear = GM_registerMenuCommand(
-                    "🗑️ 清空未命中詞條",
+                    "🗑️ 清空未命中词条",
                     () => {
-                        if (confirm(`確定要清空所有未命中詞條嗎？\n共 ${stats.totalPaths} 個頁面，${stats.totalTerms} 個詞條`)) {
+                        if (confirm(`确定要清空所有未命中词条吗？\n共 ${stats.totalPaths} 个页面，${stats.totalTerms} 个词条`)) {
                             MissedTermsManager.clearAll();
-                            GM_notification("未命中詞條記錄已清空");
+                            GM_notification("未命中词条记录已清空");
                             refreshMenuStates();
                         }
                     }
@@ -1469,12 +1469,12 @@
 
                 // 查看統計菜單
                 State.dynamicMenus.stats = GM_registerMenuCommand(
-                    "📊 查看統計",
+                    "📊 查看统计",
                     () => {
                         const s = MissedTermsManager.getStats();
                         GM_notification({
-                            title: "未命中詞條統計",
-                            text: `頁面數: ${s.totalPaths}\n詞條數: ${s.totalTerms}`,
+                            title: "未命中词条统计",
+                            text: `页面数: ${s.totalPaths}\n词条数: ${s.totalTerms}`,
                             timeout: 5000
                         });
                     }
@@ -1493,7 +1493,7 @@
 
         // 生成菜單標籤（根據當前狀態）
         const getMenuLabel = () =>
-            `${State.featureSet[key] ? "禁用" : "啟用"} ${label}`;
+            `${State.featureSet[key] ? "禁用" : "启用"} ${label}`;
 
         // 切換功能狀態
         const toggle = () => {
@@ -1502,7 +1502,7 @@
             GM_setValue(key, newState);
             State.featureSet[key] = newState;
             // 顯示通知
-            GM_notification(`${label}已${newState ? '啟用' : '禁用'}`);
+            GM_notification(`${label}已${newState ? '启用' : '禁用'}`);
 
             // 執行回調
             callback?.(newState);
@@ -1522,16 +1522,16 @@
     function setupMenuCommands() {
         const menuConfigs = [
             {
-                label: "正則功能",
+                label: "正则功能",
                 key: "enable_RegExp",
                 callback: (enabled) => {
                     // 緩存裡可能存著「關閉正則時算出的未命中結果」，切換後必須先失效
                     resetTransCache();
-                    if (enabled && State.pageConfig) safe(traverseNode, '菜單觸發遍歷')(document.body);
+                    if (enabled && State.pageConfig) safe(traverseNode, '菜单触发遍历')(document.body);
                 }
             },
             {
-                label: "描述翻譯",
+                label: "描述翻译",
                 key: "enable_transDesc",
                 callback: (enabled) => {
                     if (enabled) {
