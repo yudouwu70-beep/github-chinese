@@ -2,7 +2,7 @@
 
 [![license GPL-3.0](https://img.shields.io/github/license/maboloshi/github-chinese?style=flat-square&label=License)](https://opensource.org/licenses/GPL-3.0)
 
-一键安装 GitHub 扩展，实现 VS Code 集成浏览器中 GitHub 网页的中文化。
+在 VS Code 集成浏览器中将 GitHub 网页界面转换为简体中文。
 
 ## 工作原理
 
@@ -15,7 +15,7 @@
 
 ### 添加启动参数
 
-VS Code 必须带 `--enable-proposed-api maboloshi.github-chinese` 参数启动，否则无法使用 browser API。
+VS Code 必须带 `--enable-proposed-api maboloshi.github-chinese` 参数启动，否则无法使用浏览器 API。
 
 <details>
 <summary>带参数启动 VS Code 的方式</summary>
@@ -71,7 +71,7 @@ git clone https://github.com/maboloshi/github-chinese.git # 克隆仓库
 
 # 若你的网络环境无法访问 GitHub 克隆仓库，请自行寻找加速器等解决
 
-cd github-chinese/vscode-extension # 进入插件目录
+cd github-chinese/vscode-extension # 进入扩展目录
 
 npm install # 安装依赖
 
@@ -79,7 +79,7 @@ npm install # 安装依赖
 
 # npm install --registry=https://registry.npmmirror.com
 
-npx @vscode/vsce package # 打包插件
+npx @vscode/vsce package # 打包扩展
 ```
 
 构建完成后，按方案一的第 4-5 步安装生成的 `.vsix` 文件。
@@ -89,8 +89,8 @@ npx @vscode/vsce package # 打包插件
 
 ## 命令
 
-- `GitHub 中文化: 检查注入状态` — 查看 browser API 可用性、注入标签数与词库加载状态
-- `GitHub 中文化: 刷新集成浏览器注入` — 重新拉取词库/主脚本并重新注入所有已打开的集成浏览器标签
+- `GitHub 中文化: 检查注入状态` — 查看浏览器 API 可用性、注入的标签页数与词库加载状态
+- `GitHub 中文化: 刷新集成浏览器注入` — 重新拉取词库/主脚本并重新注入所有已打开的集成浏览器标签页
 
 ## 词库来源
 
@@ -126,7 +126,7 @@ npm run preview -- --no-launch   # 只起服务，自行启动 VS Code
 
 请检查以下几点：
 
-1. **确认已安装依赖扩展**：Integrated Browser Extensions 必须已安装并启用
+1. **确认已安装集成浏览器扩展**：Integrated Browser Extensions 必须已安装并启用
 2. **确认启动参数正确**：VS Code 必须带 `--enable-proposed-api boylett.integrated-browser-extensions` 参数启动
 3. **确认扩展已启用**：在扩展面板中确认 `GitHub 中文化` 扩展已启用
 4. **刷新页面**：在 VS Code 的集成浏览器中按 `Ctrl+R` 或 `F5` 刷新页面
