@@ -10258,7 +10258,7 @@ I18N["zh-CN"]["repository/pull_issue_public"] = { // 仓库 - 议题和拉取请
                 // "Labels": "标签",
                     "None yet": "暂无",
                     // 下拉
-                    "bug": "BUG",
+                    "bug": "缺陷",
                         "Something isn't working": "有些东西不工作",
                     "dependencies": "依赖性",
                         "Pull requests that update a dependency file": "更新一个依赖文件的拉取请求",
@@ -11133,7 +11133,7 @@ I18N["zh-CN"]["repository/issues"] = { // 仓库 - 议题页面
                 "Fewest issues": "最少的议题",
 
             // 标签
-                "bug": "BUG",
+                "bug": "缺陷",
                     "Something isn't working": "有些东西不工作",
                 "dependencies": "依赖性",
                     "Pull requests that update a dependency file": "更新一个依赖文件的拉取请求",
@@ -12787,7 +12787,7 @@ I18N["zh-CN"]["repository/compare"] = { // 仓库 - 比较并创建拉取请求
 
             "Labels": "标签",
                 "None yet": "暂无",
-                "bug": "BUG",
+                "bug": "缺陷",
                     "Something isn't working": "有些东西不工作",
                 "confirmed": "已确认",
                     "Issue confirmed to exist and the reason is known": "问题已确认存在，原因已知",
@@ -13605,7 +13605,7 @@ I18N["zh-CN"]["repository/discussions"] = { // 讨论页面
                 "Filter labels": "筛选标签",
                 "Unlabeled": "无标签",
 
-                "bug": "BUG",
+                "bug": "缺陷",
                     "Something isn't working": "有些东西不工作",
                 "dependencies": "依赖性",
                     "Pull requests that update a dependency file": "更新一个依赖文件的拉取请求",
@@ -14879,7 +14879,7 @@ I18N["zh-CN"]["repository/new"] = { // 仓库 - 新建/编辑/上传/删除文�
 
                 "Indent mode": "缩进模式",
                     "Spaces": "空格",
-                    "Tabs": "Tab",
+                    "Tabs": "制表符",
                 "Indent size": "缩进大小",
                 "Line wrap mode": "换行模式",
                     "No wrap": "不换行",
@@ -16514,7 +16514,7 @@ I18N["zh-CN"]["repository/security"] = { // 仓库 - 安全页面
                     "sort by": "排序方式",
                     "only show alerts in application code": "仅在应用程序代码中显示警报",
                     "filter by closure reason": "按关闭原因筛选",
-                    "filter by file path (e.g. lib/crypto or *_test.js)": "按文件路径筛选（例如 lib/crypto or *_test.js）",
+                    "filter by file path (e.g. lib/crypto or *_test.js)": "按文件路径筛选（例如 lib/crypto 或 *_test.js）",
                     "filter by language": "按语言筛选",
                     "filter by assignee": "按受理人过滤",
                     "filter by presence of a property": "按属性的存在进行过滤",
@@ -21035,7 +21035,7 @@ I18N["zh-CN"]["repository/transfer"] = { // 转让仓库
                 "and accepts the transfer, they will lose access to private repository features:": "并接受转移，他们将失去对私有仓库功能的访问：",
                 "Code owners": "代码所有者",
                 "Any existing": "任何已存在的",
-                "wikis": "WiKi",
+                "wikis": "Wiki",
                 "Pulse, Contributors, Community, Traffic, Commits, Code Frequency, Network,": "统计，贡献者，社区，流量，提交，代码频率，网络，",
                 "Forks": "复刻",
                 "on the": "在",
@@ -23437,7 +23437,7 @@ I18N["zh-CN"]["gist"] = { // 代码片段页面
         // 代码编辑框
         "Indent mode": "缩进模式",
         "Spaces": "空格",
-        "Tabs": "Tab",
+        "Tabs": "制表符",
         "Indent size": "缩进大小",
         "Line wrap mode": "换行模式",
         "No wrap": "不换行",
@@ -26647,7 +26647,7 @@ I18N["zh-CN"]["orgs/settings/repository-defaults"] = { // 组织设置 - 仓库 
 
             "label": "个标签",
             "labels": "个标签",
-            "bug": "BUG",
+            "bug": "缺陷",
                 "Something isn't working": "有些东西不工作",
             "dependencies": "依赖性",
                 "Pull requests that update a dependency file": "更新一个依赖文件的拉取请求",
@@ -28818,7 +28818,7 @@ I18N["zh-CN"]["projects"] = { // 项目页面(含仓库项目)
                 "Search by username, full name or email address": "搜索用户名、全名或邮箱地址",
 
                 "You’ll only be able to find a GitHub user by their email address if they’ve chosen to list it publicly. Otherwise, use their username instead.": "只有当 GitHub 用户选择公开电子邮箱地址时，您才能通过他们的电子邮箱地址找到他们。否则，请使用他们的用户名代替。",
-                "Add collaborator": "Add collaborator",
+                "Add collaborator": "添加协作者",
                 // [/isn’t a GitHub member/, "不是 GitHub 成员"],
             "Linked repositories": "关联的仓库",
                 "Link a repository": "关联仓库",

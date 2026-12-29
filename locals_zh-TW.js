@@ -10344,7 +10344,7 @@ defineI18nPage(I18N["zh-TW"], "repository/pull_issue_public", () => ({ // 儲存
                 // "Labels": "標籤",
                     "None yet": "暫無",
                     // 下拉
-                    "bug": "BUG",
+                    "bug": "缺陷",
                         "Something isn't working": "有些東西不工作",
                     "dependencies": "依賴性",
                         "Pull requests that update a dependency file": "更新一個依賴文件的合併請求",
@@ -11283,7 +11283,7 @@ defineI18nPage(I18N["zh-TW"], "repository/issues", () => ({ // 儲存庫 - 議�
                 "Fewest issues": "最少的議題",
 
             // 標籤
-                "bug": "BUG",
+                "bug": "缺陷",
                     "Something isn't working": "有些東西不工作",
                 "dependencies": "依賴性",
                     "Pull requests that update a dependency file": "更新一個依賴文件的合併請求",
@@ -13056,7 +13056,7 @@ defineI18nPage(I18N["zh-TW"], "repository/compare", () => ({ // 儲存庫 - 比�
 
             "Labels": "標籤",
                 "None yet": "暫無",
-                "bug": "BUG",
+                "bug": "缺陷",
                     "Something isn't working": "有些東西不工作",
                 "confirmed": "已確認",
                     "Issue confirmed to exist and the reason is known": "問題已確認存在，原因已知",
@@ -13874,7 +13874,7 @@ defineI18nPage(I18N["zh-TW"], "repository/discussions", () => ({ // 討論頁面
                 "Filter labels": "篩選標籤",
                 "Unlabeled": "無標籤",
 
-                "bug": "BUG",
+                "bug": "缺陷",
                     "Something isn't working": "有些東西不工作",
                 "dependencies": "依賴性",
                     "Pull requests that update a dependency file": "更新一個依賴文件的合併請求",
@@ -15148,7 +15148,7 @@ defineI18nPage(I18N["zh-TW"], "repository/new", () => ({ // 儲存庫 - 新建/�
 
                 "Indent mode": "縮進模式",
                     "Spaces": "空格",
-                    "Tabs": "Tab",
+                    "Tabs": "製表符",
                 "Indent size": "縮進大小",
                 "Line wrap mode": "換行模式",
                     "No wrap": "不換行",
@@ -16792,7 +16792,7 @@ defineI18nPage(I18N["zh-TW"], "repository/security", () => ({ // 儲存庫 - 安
                     "sort by": "排序方式",
                     "only show alerts in application code": "僅在應用程式程式碼中顯示警報",
                     "filter by closure reason": "按關閉原因篩選",
-                    "filter by file path (e.g. lib/crypto or *_test.js)": "按文件路徑篩選（例如 lib/crypto or *_test.js）",
+                    "filter by file path (e.g. lib/crypto or *_test.js)": "按文件路徑篩選（例如 lib/crypto 或 *_test.js）",
                     "filter by language": "按語言篩選",
                     "filter by assignee": "按受理人過濾",
                     "filter by presence of a property": "按屬性的存在進行過濾",
@@ -21655,7 +21655,7 @@ defineI18nPage(I18N["zh-TW"], "repository/transfer", () => ({ // 轉讓儲存庫
                 "and accepts the transfer, they will lose access to private repository features:": "並接受轉移，他們將失去對私有儲存庫功能的訪問：",
                 "Code owners": "程式碼所有者",
                 "Any existing": "任何已存在的",
-                "wikis": "WiKi",
+                "wikis": "Wiki",
                 "Pulse, Contributors, Community, Traffic, Commits, Code Frequency, Network,": "統計，貢獻者，社區，流量，提交，程式碼頻率，網路，",
                 "Forks": "復刻",
                 "on the": "在",
@@ -24057,7 +24057,7 @@ defineI18nPage(I18N["zh-TW"], "gist", () => ({ // 程式碼片段頁面
         // 程式碼編輯框
         "Indent mode": "縮進模式",
         "Spaces": "空格",
-        "Tabs": "Tab",
+        "Tabs": "製表符",
         "Indent size": "縮進大小",
         "Line wrap mode": "換行模式",
         "No wrap": "不換行",
@@ -27319,7 +27319,7 @@ defineI18nPage(I18N["zh-TW"], "orgs/settings/repository-defaults", () => ({ // �
 
             "label": "個標籤",
             "labels": "個標籤",
-            "bug": "BUG",
+            "bug": "缺陷",
                 "Something isn't working": "有些東西不工作",
             "dependencies": "依賴性",
                 "Pull requests that update a dependency file": "更新一個依賴文件的合併請求",
@@ -29644,7 +29644,7 @@ defineI18nPage(I18N["zh-TW"], "projects", () => ({ // 專案頁面(含儲存庫�
                 "Search by username, full name or email address": "搜尋用戶名、全名或信箱地址",
 
                 "You’ll only be able to find a GitHub user by their email address if they’ve chosen to list it publicly. Otherwise, use their username instead.": "只有當 GitHub 用戶選擇公開電子信箱地址時，您才能通過他們的電子信箱地址找到他們。否則，請使用他們的用戶名代替。",
-                "Add collaborator": "Add collaborator",
+                "Add collaborator": "新增協作者",
                 // [/isn’t a GitHub member/, "不是 GitHub 成員"],
             "Linked repositories": "關聯的儲存庫",
                 "Link a repository": "關聯儲存庫",
