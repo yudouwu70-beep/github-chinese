@@ -817,15 +817,15 @@
         const toggleRegExp = () => {
             enable_RegExp = !enable_RegExp;
             GM_setValue("enable_RegExp", enable_RegExp);
-            GM_notification(`已${enable_RegExp ? '开启' : '关闭'}正则功能`);
+            GM_notification(`正则功能已${enable_RegExp ? '启用' : '禁用'}`);
             if (enable_RegExp) {
                 location.reload();
             }
             GM_unregisterMenuCommand(id);
-            id = GM_registerMenuCommand(`${enable_RegExp ? '关闭' : '开启'}正则功能`, toggleRegExp);
+            id = GM_registerMenuCommand(`${enable_RegExp ? '禁用' : '启用'} 正则功能`, toggleRegExp);
         };
 
-        let id = GM_registerMenuCommand(`${enable_RegExp ? '关闭' : '开启'}正则功能`, toggleRegExp);
+        let id = GM_registerMenuCommand(`${enable_RegExp ? '禁用' : '启用'} 正则功能`, toggleRegExp);
     }
 
     /**
