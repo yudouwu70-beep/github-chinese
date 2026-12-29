@@ -7,7 +7,7 @@
  *
  * 用法：
  *   node test/local-preview.cjs              # 起服务 + 启动 VS Code
- *   node test/local-preview.cjs --no-launch  # 只起服务，自己手动启动 VS Code
+ *   node test/local-preview.cjs --no-launch  # 仅启动本地服务，再手动启动 VS Code
  *   node test/local-preview.cjs --port 18765
  *
  * 打开集成浏览器访问 https://cli.github.com/ 即可看到工作区里的最新译文。

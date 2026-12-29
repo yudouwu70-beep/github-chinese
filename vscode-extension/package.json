@@ -64,11 +64,11 @@
     "commands": [
       {
         "command": "github-chinese.refresh",
-        "title": "GitHub 中文化: 刷新集成浏览器注入"
+        "title": "GitHub 中文化: 刷新注入脚本"
       },
       {
         "command": "github-chinese.status",
-        "title": "GitHub 中文化: 检查注入状态"
+        "title": "GitHub 中文化: 查看注入状态"
       }
     ]
   },

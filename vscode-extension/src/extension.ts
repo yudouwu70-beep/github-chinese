@@ -89,7 +89,7 @@ const _tabs = new Map<BrowserTabLike, TabEntry>();
 let _source: string | null = null;
 let _sourceUrls: { locals: string; main: string } | null = null;
 
-// ─── browser API 检测 ────────────────────────────────────────
+// ─── 浏览器 API 检测 ─────────────────────────────────────────
 
 function isBrowserApiAvailable(): boolean {
     const w = vscode.window as any;

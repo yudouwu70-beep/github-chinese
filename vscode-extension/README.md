@@ -6,10 +6,10 @@
 
 ## 工作原理
 
-- 扩展启用 VS Code 的 proposed `browser` API（`vscode.window.browserTabs` + `startCDPSession()`）
+- 扩展使用 VS Code 的提议 API `browser`（`vscode.window.browserTabs` 和 `startCDPSession()`）
 - 在扩展宿主侧从 [南大镜像](https://mirror.nju.edu.cn/github-chinese/) 拉取词库 `locals.js` 与主脚本 `main.user.js`，规避页面 CORS 限制
 - 通过 CDP `Page.addScriptToEvaluateOnNewDocument` 直接注入源码（非 eval），绕过 github.com 的 CSP 限制（IBE 因使用 `new Function` 被 CSP 拦截）
-- 注入内容内置 GM_* 兼容层与 document-end 语义（等 `DOMContentLoaded` 后执行）
+- 注入脚本内置 GM_* 兼容层，并在 DOM 加载完成后执行（由 `DOMContentLoaded` 触发）
 
 ## 先决条件
 
@@ -60,7 +60,7 @@ VS Code 必须带 `--enable-proposed-api maboloshi.github-chinese` 参数启动�
 
 - [Git](https://git-scm.cn/install) （可选，用于克隆仓库，若不打算安装 Git ，请自行将仓库下载至本地）
 
-- [NodeJS](https://nodejs.org)
+- [Node.js](https://nodejs.org)
 
 #### 构建步骤
 
@@ -69,13 +69,13 @@ VS Code 必须带 `--enable-proposed-api maboloshi.github-chinese` 参数启动�
 ```shell
 git clone https://github.com/maboloshi/github-chinese.git # 克隆仓库
 
-# 若你的网络环境无法访问 GitHub 克隆仓库，请自行寻找加速器等解决
+# 如果无法通过 Git 克隆，请从 GitHub 下载仓库 ZIP 并解压，再进入对应目录。
 
 cd github-chinese/vscode-extension # 进入扩展目录
 
 npm install # 安装依赖
 
-# 若你的网络环境缓慢，请使用这行命令：
+# 如果下载速度较慢，可使用下面的镜像源安装依赖：
 
 # npm install --registry=https://registry.npmmirror.com
 
@@ -89,8 +89,8 @@ npx @vscode/vsce package # 打包扩展
 
 ## 命令
 
-- `GitHub 中文化: 检查注入状态` — 查看浏览器 API 可用性、注入的标签页数与词库加载状态
-- `GitHub 中文化: 刷新集成浏览器注入` — 重新拉取词库/主脚本并重新注入所有已打开的集成浏览器标签页
+- `GitHub 中文化: 查看注入状态` — 查看浏览器 API 可用性、注入的标签页数与词库加载状态
+- `GitHub 中文化: 刷新注入脚本` — 重新拉取词库和主脚本，并更新所有已打开的集成浏览器标签页
 
 ## 词库来源
 
@@ -108,21 +108,21 @@ npx @vscode/vsce package # 打包扩展
 cd vscode-extension
 npm install                # 首次运行需安装依赖
 npm test                   # 单元测试（会自动先编译）
-npm run preview            # 起回环服务并启动隔离的 VS Code 窗口
-npm run preview -- --no-launch   # 只起服务，自行启动 VS Code
+npm run preview            # 启动本地服务并打开隔离的 VS Code 窗口
+npm run preview -- --no-launch   # 仅启动本地服务，再自行启动 VS Code
 ```
 
 脚本会把仓库根目录的 `locals.js`、`main.user.js` 通过 `http://127.0.0.1:18765/` 提供给扩展，并以环境变量方式启动带 `--enable-proposed-api` 的 VS Code。在新窗口的集成浏览器打开 `https://cli.github.com/`（或其他 GitHub 页面）即可看到工作区里的最新译文。
 
 > 需先安装包含本机改动的新版扩展（`npm run package` 后安装生成的 VSIX），`preview` 复用的是已安装的扩展。
 
-- 端口可用 `--port` 指定
+- 可用 `--port` 指定服务端口
 - 未自动找到 VS Code 时，用环境变量 `VSCODE_BIN` 指定可执行文件路径
-- 执行 `GitHub 中文化: 刷新集成浏览器注入` 可让改动立即生效，无需重启
+- 执行 `GitHub 中文化: 刷新注入脚本` 可让改动立即生效，无需重启
 
 ## 常见问题
 
-### 为什么打开 GitHub 页面没有汉化？
+### 为什么 GitHub 页面没有显示中文？
 
 请检查以下几点：
 

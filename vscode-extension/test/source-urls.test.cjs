@@ -78,6 +78,20 @@ test('源码不再硬编码回环地址，清单默认值与常量一致', () =>
     assert.equal(properties['github-chinese.mainUrl'].default, DEFAULT_MAIN_URL);
 });
 
+test('命令面板文案与扩展文档保持一致', () => {
+    const manifest = JSON.parse(fs.readFileSync(path.join(extensionRoot, 'package.json'), 'utf8'));
+    const readme = fs.readFileSync(path.join(extensionRoot, 'README.md'), 'utf8');
+    const titles = manifest.contributes.commands.map(({ title }) => title);
+
+    assert.deepEqual(titles, [
+        'GitHub 中文化: 刷新注入脚本',
+        'GitHub 中文化: 查看注入状态',
+    ]);
+    for (const title of titles) {
+        assert.ok(readme.includes(`\`${title}\``), `README should document ${title}`);
+    }
+});
+
 test('打包时排除 test 目录，且提供本地联调脚本', () => {
     const ignore = fs.readFileSync(path.join(extensionRoot, '.vscodeignore'), 'utf8');
     const manifest = JSON.parse(fs.readFileSync(path.join(extensionRoot, 'package.json'), 'utf8'));
