@@ -12641,7 +12641,7 @@ defineI18nPage(I18N["zh-CN"], "repository/pull", () => ({ // 仓库 - 某个拉�
                 "Remove all conflict markers to resolve this file": "删除所有冲突标记以解决此文件冲突",
             "Indent mode": "缩进模式",
                 "Spaces": "空格",
-                    "Tabs": "制表符",
+                "Tabs": "制表符",
             "Indent size": "缩进尺寸",
             "Line wrap mode": "换行模式",
                 "No wrap": "不换行",
