@@ -73,15 +73,76 @@ test('Greasy Fork 正则菜单使用统一的启用/禁用文案', () => {
     );
 
     registerMenuCommand();
-    assert.equal(commands[0].label, '启用 正则功能');
+    assert.equal(commands[0].label, '启用正则功能');
 
     commands[0].callback();
     assert.equal(notifications[0], '正则功能已启用');
-    assert.equal(commands[1].label, '禁用 正则功能');
+    assert.equal(commands[1].label, '禁用正则功能');
     assert.equal(reloads, 1);
 
     commands[1].callback();
     assert.equal(notifications[1], '正则功能已禁用');
-    assert.equal(commands[2].label, '启用 正则功能');
+    assert.equal(commands[2].label, '启用正则功能');
     assert.equal(reloads, 1);
 });
+
+for (const filename of ['main.user.js', 'main(nju.edu).user.js']) {
+    test(`${filename} 的通用功能菜单不在中文动词与名词间插入空格`, () => {
+        const sourcePath = path.join(repoRoot, filename);
+        const source = fs.readFileSync(sourcePath, 'utf8');
+        const commands = [];
+        const notifications = [];
+        const context = vm.createContext({
+            State: { featureSet: { enable_RegExp: false } },
+            GM_setValue() {},
+            GM_unregisterMenuCommand() {},
+            GM_notification(message) { notifications.push(message); },
+            GM_registerMenuCommand(label, callback) {
+                commands.push({ label, callback });
+                return commands.length;
+            },
+        });
+        const createMenuCommand = vm.runInContext(
+            `(${extractFunction(source, 'createMenuCommand')})`,
+            context,
+            { filename: sourcePath },
+        );
+
+        createMenuCommand({ label: '正则功能', key: 'enable_RegExp' });
+        assert.equal(commands[0].label, '启用正则功能');
+
+        commands[0].callback();
+        assert.equal(notifications[0], '正则功能已启用');
+        assert.equal(commands[1].label, '禁用正则功能');
+    });
+
+    test(`${filename} 的未命中词条菜单使用一致的中文格式`, () => {
+        const sourcePath = path.join(repoRoot, filename);
+        const source = fs.readFileSync(sourcePath, 'utf8');
+        const commands = [];
+        const context = vm.createContext({
+            CONFIG: { DEV: true },
+            State: { featureSet: { enable_missedTerms: true }, dynamicMenus: {} },
+            MissedTermsManager: { getStats() { return { totalTerms: 2, totalPaths: 1 }; } },
+            GM_unregisterMenuCommand() {},
+            GM_registerMenuCommand(label, callback) {
+                commands.push({ label, callback });
+                return commands.length;
+            },
+        });
+        const refreshMenuStates = vm.runInContext(
+            `(${extractFunction(source, 'refreshMenuStates')})`,
+            context,
+            { filename: sourcePath },
+        );
+
+        refreshMenuStates();
+
+        assert.deepEqual(commands.map(({ label }) => label), [
+            '禁用未命中词条记录',
+            '📥 导出未命中词条（2 条）',
+            '🗑️ 清空未命中词条',
+            '📊 查看未命中词条统计',
+        ]);
+    });
+}

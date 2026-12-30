@@ -822,10 +822,10 @@
                 location.reload();
             }
             GM_unregisterMenuCommand(id);
-            id = GM_registerMenuCommand(`${enable_RegExp ? '禁用' : '启用'} 正则功能`, toggleRegExp);
+            id = GM_registerMenuCommand(`${enable_RegExp ? '禁用' : '启用'}正则功能`, toggleRegExp);
         };
 
-        let id = GM_registerMenuCommand(`${enable_RegExp ? '禁用' : '启用'} 正则功能`, toggleRegExp);
+        let id = GM_registerMenuCommand(`${enable_RegExp ? '禁用' : '启用'}正则功能`, toggleRegExp);
     }
 
     /**

@@ -148,7 +148,7 @@
      */
     function checkI18NLoaded() {
         if (typeof I18N === 'undefined') {
-            alert('GitHub 汉化插件：词库文件 locals.js 未加载，脚本无法运行！');
+            alert('GitHub 中文化插件：词库文件 locals.js 未加载，脚本无法运行！');
             throw new Error('[GitHub 中文化插件] 词库文件 locals.js 未加载');
         }
     }
@@ -1424,7 +1424,7 @@
         if (!CONFIG.DEV) return;
 
         // 切换菜单
-        const toggleLabel = `${State.featureSet.enable_missedTerms ? "禁用" : "启用"} 未命中词条记录`;
+        const toggleLabel = `${State.featureSet.enable_missedTerms ? "禁用" : "启用"}未命中词条记录`;
         State.dynamicMenus.toggle = GM_registerMenuCommand(toggleLabel, () => {
             const newState = !State.featureSet.enable_missedTerms;
             State.featureSet.enable_missedTerms = newState;
@@ -1448,7 +1448,7 @@
             if (hasData) {
                 // 导出菜单
                 State.dynamicMenus.export = GM_registerMenuCommand(
-                    `📥 导出未命中词条 (${stats.totalTerms}条)`,
+                    `📥 导出未命中词条（${stats.totalTerms} 条）`,
                     () => {
                         const exportData = MissedTermsManager.exportData();
                         const blob = new Blob([JSON.stringify(exportData, null, 2)], {
@@ -1477,12 +1477,12 @@
 
                 // 查看统计菜单
                 State.dynamicMenus.stats = GM_registerMenuCommand(
-                    "📊 查看统计",
+                    "📊 查看未命中词条统计",
                     () => {
                         const s = MissedTermsManager.getStats();
                         GM_notification({
                             title: "未命中词条统计",
-                            text: `页面数: ${s.totalPaths}\n词条数: ${s.totalTerms}`,
+                            text: `页面数：${s.totalPaths}\n词条数：${s.totalTerms}`,
                             timeout: 5000
                         });
                     }
@@ -1501,7 +1501,7 @@
 
         // 生成菜单标签（根据当前状态）
         const getMenuLabel = () =>
-            `${State.featureSet[key] ? "禁用" : "启用"} ${label}`;
+            `${State.featureSet[key] ? "禁用" : "启用"}${label}`;
 
         // 切换功能状态
         const toggle = () => {

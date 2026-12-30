@@ -89,7 +89,7 @@ const _tabs = new Map<BrowserTabLike, TabEntry>();
 let _source: string | null = null;
 let _sourceUrls: { locals: string; main: string } | null = null;
 
-// ─── browser API 检测 ────────────────────────────────────────
+// ─── 浏览器 API 检测 ─────────────────────────────────────────
 
 function isBrowserApiAvailable(): boolean {
     const w = vscode.window as any;
@@ -269,7 +269,7 @@ function updateStatusBar(): void {
     if (!_statusBar) { return; }
     const ok = isBrowserApiAvailable();
     _statusBar.text = ok ? `$(check) GitHub 中文化 (${_tabs.size})` : '$(circle-slash) GitHub 中文化';
-    _statusBar.tooltip = ok ? `已注入 ${_tabs.size} 个集成浏览器标签` : '浏览器 API 不可用，请以 --enable-proposed-api 启动';
+    _statusBar.tooltip = ok ? `已向 ${_tabs.size} 个集成浏览器标签页注入脚本` : '浏览器 API 不可用，请以 --enable-proposed-api 启动';
     _statusBar.show();
 }
 
@@ -287,7 +287,7 @@ export async function activate(context: vscode.ExtensionContext) {
             void vscode.window.showInformationMessage(
                 [
                     `浏览器 API：${isBrowserApiAvailable() ? '✅ 可用' : '❌ 不可用'}`,
-                    `注入标签数：${_tabs.size}`,
+                    `注入的标签页数：${_tabs.size}`,
                     `词库：${_source ? `✅ 已加载（${_sourceUrls?.locals ?? '未知来源'}）` : '❌ 加载失败'}`,
                 ].join('\n')
             );
@@ -300,7 +300,7 @@ export async function activate(context: vscode.ExtensionContext) {
                     await injectInto(entry, src, id === 'top' ? undefined : id);
                 }
             }
-            void vscode.window.showInformationMessage(`GitHub 中文化：已刷新注入（${_tabs.size} 个标签）`);
+            void vscode.window.showInformationMessage(`GitHub 中文化：已刷新集成浏览器中的注入脚本（${_tabs.size} 个标签页）`);
             updateStatusBar();
         })
     );
@@ -312,7 +312,7 @@ export async function activate(context: vscode.ExtensionContext) {
     }
 
     if (!(await refreshSource())) {
-        void vscode.window.showWarningMessage(`GitHub 中文化：无法从 ${currentSourceUrls().locals} 拉取词库/脚本，注入未启用。`);
+        void vscode.window.showWarningMessage(`GitHub 中文化：无法从 ${currentSourceUrls().locals} 拉取词库/脚本，注入功能未启用。`);
     }
 
     const w = vscode.window as any;
